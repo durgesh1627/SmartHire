@@ -1,0 +1,2 @@
+import express from 'express';import { protect,adminOnly } from '../middleware/auth.js';import { getJobs,getRecommendedJobs,createJob,deleteJob } from '../controllers/jobController.js';
+const router=express.Router();router.get('/',protect,getJobs);router.get('/recommended',protect,getRecommendedJobs);router.post('/',protect,adminOnly,createJob);router.delete('/:id',protect,adminOnly,deleteJob);export default router;

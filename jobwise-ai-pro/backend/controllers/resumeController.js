@@ -1,0 +1,3 @@
+import Resume from '../models/Resume.js';import User from '../models/User.js';import { parseResumeText } from '../utils/resumeParser.js';
+export async function uploadResume(req,res){const text=req.file?.buffer?.toString('utf8') || 'SQL Power BI Excel Python JavaScript React';const parsed=parseResumeText(text);const resume=await Resume.create({user:req.user._id,filename:req.file?.originalname||'demo-resume.pdf',text,...parsed});await User.findByIdAndUpdate(req.user._id,{skills:parsed.skills,'preferences.roles':parsed.preferredRoles});res.status(201).json({resume,parsed})}
+export async function getMyResume(req,res){const resume=await Resume.findOne({user:req.user._id}).sort('-createdAt');res.json(resume)}
